@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EPUBCHECK_VERSION: "5.4.0"
-      EPUBCHECK_DIR: "${{ runner.temp }}/epubcheck"
 
     steps:
       - name: Checkout repository
@@ -39,9 +38,9 @@ jobs:
 
       - name: Download W3C EPUBCheck
         run: |
-          mkdir -p "${EPUBCHECK_DIR}"
+          mkdir -p "${RUNNER_TEMP}/epubcheck"
           curl -fsSL "https://github.com/w3c/epubcheck/releases/download/v${EPUBCHECK_VERSION}/epubcheck-${EPUBCHECK_VERSION}.zip" -o "${RUNNER_TEMP}/epubcheck.zip"
-          unzip -q "${RUNNER_TEMP}/epubcheck.zip" -d "${EPUBCHECK_DIR}"
+          unzip -q "${RUNNER_TEMP}/epubcheck.zip" -d "${RUNNER_TEMP}/epubcheck"
 
       - name: Syntax check (py_compile)
         run: python -m py_compile pipeline/*.py tests/smoke_test.py
