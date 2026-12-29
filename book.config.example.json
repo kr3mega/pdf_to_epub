@@ -1,0 +1,19 @@
+{
+  "title": "Livro Técnico de Exemplo",
+  "author": "Autor Exemplo",
+  "publisher": "Editora Exemplo",
+  "date": "2026",
+  "isbn": "000-0-00-000000-0",
+  "language": "pt-BR",
+  "skip_pages": [1, 2],
+  "cover_image_page": 1,
+  "toc_source_pages": [7, 8, 9],
+  "sections": [
+    {"id": "frontmatter", "title": "Folha de Rosto", "page": 3, "y": 0.0},
+    {"id": "cap01", "title": "1. Introdução", "page": 4, "y": 0.0}
+  ],
+  "chapter_pages": [4],
+  "skip_image_assets": [],
+  "footnotes": [],
+  "editorial_errata": []
+}

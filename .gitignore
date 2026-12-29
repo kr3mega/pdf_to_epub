@@ -1,0 +1,31 @@
+# Arquivos protegidos por direitos autorais e saídas locais
+*.pdf
+*.epub
+RELATORIO_AUDITORIA_EPUB.md
+
+# Artefatos intermediários e ferramentas locais
+work/
+scratch/
+output/
+tools/
+media/
+epub_preview/
+*.jar
+book.config.json
+!book.config.example.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# SO / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
