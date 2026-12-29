@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      EPUBCHECK_VERSION: "5.4.0"
+      EPUBCHECK_DIR: "${{ runner.temp }}/epubcheck"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download W3C EPUBCheck
+        run: |
+          mkdir -p "${EPUBCHECK_DIR}"
+          curl -fsSL "https://github.com/w3c/epubcheck/releases/download/v${EPUBCHECK_VERSION}/epubcheck-${EPUBCHECK_VERSION}.zip" -o "${RUNNER_TEMP}/epubcheck.zip"
+          unzip -q "${RUNNER_TEMP}/epubcheck.zip" -d "${EPUBCHECK_DIR}"
+
+      - name: Syntax check (py_compile)
+        run: python -m py_compile pipeline/*.py tests/smoke_test.py
+
+      - name: End-to-end smoke test + EPUBCheck
+        env:
+          EPUBCHECK_JAR: "${{ runner.temp }}/epubcheck/epubcheck-5.4.0/epubcheck.jar"
+        run: python tests/smoke_test.py

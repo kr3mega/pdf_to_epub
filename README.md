@@ -1,5 +1,8 @@
 # PDF → EPUB 3 Agent Engineering Pipeline
 
+[![CI](https://github.com/kr3mega/pdf_to_epub/actions/workflows/ci.yml/badge.svg)](https://github.com/kr3mega/pdf_to_epub/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Arquitetura modular e protocolo operacional (`AGENTS.md`) para agentes de IA que convertem PDFs técnicos (programação, matemática, engenharia) em **EPUB 3 reflowable compatível com Kindle / E-Ink**, com validação determinística em malha fechada.
 
 > **Aviso de direitos autorais:** Este repositório contém exclusivamente o protocolo de engenharia de agentes, o pipeline genérico parametrizado e testes sintéticos. Nenhum livro protegido por direitos autorais (`*.pdf` / `*.epub`) deve ser versionado.
@@ -88,3 +91,7 @@ Execução real em um livro técnico de programação de **455 páginas** (detal
 - **Blocos compostos indentados:** **`109 / 109`** (`ast.parse`: `94` OK, `15` demo/REPL/errata original, `0` falhas)
 - **Inventário de imagens (MD5):** **`149 / 149`** contabilizadas (`135` empacotadas + `14` substituídas/omitidas)
 - **QA visual (`600×900`):** `0` erros de console, `0` imagens quebradas, `0` overflow horizontal
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
